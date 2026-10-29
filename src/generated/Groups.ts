@@ -159,6 +159,8 @@ import {
   ParticipantsRequest,
   GroupJoinRequestResult,
   GroupParticipant,
+  GroupParticipantTag,
+  GroupMemberTagRequest,
   WAHASessionPresence,
   WAHAPresenceData,
   WAHAChatPresences,
@@ -200,6 +202,9 @@ import {
   WebhookGroupV2Participants,
   GroupV2ParticipantsJoinRequestEvent,
   WebhookGroupV2ParticipantsJoinRequest,
+  GroupParticipantId,
+  GroupV2ParticipantsTagEvent,
+  WebhookGroupV2ParticipantsTag,
   WAHAWebhookPresenceUpdate,
   PollVote,
   MessageDestination,
@@ -864,6 +869,94 @@ export class Groups<SecurityDataType = unknown> extends HttpClient<SecurityDataT
   groupsControllerGetGroupParticipants = (session: any, id: string, params: RequestParams = {}) =>
     this.request<GroupParticipant[], any>({
       path: `/api/${session}/groups/${id}/participants/v2`,
+      method: 'GET',
+      secure: true,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Tags the participants set for themselves in the group. Only members with a tag are listed.
+   *
+   * @tags 👥 Groups
+   * @name GroupsControllerGetGroupParticipantTags
+   * @summary Get member tags
+   * @request GET:/api/{session}/groups/{id}/participants/v2/tags
+   * @secure
+   */
+  groupsControllerGetGroupParticipantTags = (
+    session: any,
+    id: string,
+    params: RequestParams = {},
+  ) =>
+    this.request<GroupParticipantTag[], any>({
+      path: `/api/${session}/groups/${id}/participants/v2/tags`,
+      method: 'GET',
+      secure: true,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Returns tag: null when you have no tag in the group.
+   *
+   * @tags 👥 Groups
+   * @name GroupsControllerGetMyGroupParticipantTag
+   * @summary Get my member tag in the group
+   * @request GET:/api/{session}/groups/{id}/participants/v2/tags/my
+   * @secure
+   */
+  groupsControllerGetMyGroupParticipantTag = (
+    session: any,
+    id: string,
+    params: RequestParams = {},
+  ) =>
+    this.request<GroupParticipantTag, any>({
+      path: `/api/${session}/groups/${id}/participants/v2/tags/my`,
+      method: 'GET',
+      secure: true,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Sets the tag shown next to your name in the group participants list. Members can only tag themselves. Send an empty or null tag to remove it.
+   *
+   * @tags 👥 Groups
+   * @name GroupsControllerSetGroupMemberTag
+   * @summary Set my member tag in the group
+   * @request PUT:/api/{session}/groups/{id}/participants/v2/tags/my
+   * @secure
+   */
+  groupsControllerSetGroupMemberTag = (
+    session: any,
+    id: string,
+    data: GroupMemberTagRequest,
+    params: RequestParams = {},
+  ) =>
+    this.request<boolean, any>({
+      path: `/api/${session}/groups/${id}/participants/v2/tags/my`,
+      method: 'PUT',
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Returns tag: null when the participant has no tag. Use the participant id as reported in messages and participants (@lid in most groups).
+   *
+   * @tags 👥 Groups
+   * @name GroupsControllerGetGroupParticipantTag
+   * @summary Get member tag of one participant
+   * @request GET:/api/{session}/groups/{id}/participants/v2/tags/{participantId}
+   * @secure
+   */
+  groupsControllerGetGroupParticipantTag = (
+    session: any,
+    id: string,
+    participantId: string,
+    params: RequestParams = {},
+  ) =>
+    this.request<GroupParticipantTag, any>({
+      path: `/api/${session}/groups/${id}/participants/v2/tags/${participantId}`,
       method: 'GET',
       secure: true,
       format: 'json',

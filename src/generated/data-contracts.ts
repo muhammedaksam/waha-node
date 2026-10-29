@@ -1819,11 +1819,22 @@ export interface Label {
    * @example "#ff9485"
    */
   colorHex: string
+  /**
+   * WhatsApp list type. User labels: 5 CUSTOM, 4 PREDEFINED, 16 LEAD. Built-in lists: 1 UNREAD, 2 GROUPS, 3 FAVORITES and others.
+   * @example 5
+   */
+  type?: number
+  /**
+   * false for lists the user turned off
+   * @example true
+   */
+  isActive?: boolean
 }
 
 export interface LabelBody {
   /**
    * Label name
+   * @maxLength 100
    * @example "Lead"
    */
   name: string
@@ -2007,6 +2018,29 @@ export interface GroupParticipant {
   pn?: string
   /** @example "participant" */
   role: 'left' | 'participant' | 'admin' | 'superadmin'
+}
+
+export interface GroupParticipantTag {
+  /** @example "123456789@lid" */
+  id: string
+  /**
+   * Member tag the participant set for themselves in the group, null when none
+   * @example "Manager"
+   */
+  tag: string | null
+  /**
+   * Unix timestamp of the last tag change, null when none
+   * @example 1666943582
+   */
+  timestamp: number | null
+}
+
+export interface GroupMemberTagRequest {
+  /**
+   * Your member tag in the group. Empty or null removes it.
+   * @example "Manager"
+   */
+  tag: string | null
 }
 
 export interface WAHASessionPresence {
@@ -2250,6 +2284,7 @@ export interface WAHAWebhookSessionStatus {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2311,6 +2346,7 @@ export interface WAHAWebhookMessage {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2419,6 +2455,7 @@ export interface WAHAWebhookMessageReaction {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2480,6 +2517,7 @@ export interface WAHAWebhookMessageAny {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2559,6 +2597,7 @@ export interface WAHAWebhookMessageAck {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2620,6 +2659,7 @@ export interface WAHAWebhookMessageAckGroup {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2692,6 +2732,7 @@ export interface WAHAWebhookMessageRevoked {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2818,6 +2859,7 @@ export interface WAHAWebhookMessageEdited {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2910,6 +2952,7 @@ export interface WebhookGroupV2Join {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -2986,6 +3029,7 @@ export interface WebhookGroupV2Leave {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3057,6 +3101,7 @@ export interface WebhookGroupV2Update {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3131,6 +3176,7 @@ export interface WebhookGroupV2Participants {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3222,6 +3268,7 @@ export interface WebhookGroupV2ParticipantsJoinRequest {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3237,6 +3284,94 @@ export interface WebhookGroupV2ParticipantsJoinRequest {
     | 'event.response.failed'
     | 'engine.event'
   payload: GroupV2ParticipantsJoinRequestEvent
+  me?: MeInfo
+  environment: WAHAEnvironment
+}
+
+export interface GroupParticipantId {
+  /** @example "123456789@lid" */
+  id: string
+  /**
+   * Phone number ID of the participant, if known
+   * @example "123456789@c.us"
+   */
+  pn: string | null
+}
+
+export interface GroupV2ParticipantsTagEvent {
+  /**
+   * The new member tag, null when removed
+   * @example "Manager"
+   */
+  tag: string | null
+  /**
+   * Unix timestamp
+   * @example 1666943582
+   */
+  timestamp: number
+  group: GroupId
+  participant: GroupParticipantId
+  _data: object
+}
+
+export interface WebhookGroupV2ParticipantsTag {
+  /**
+   * Unique identifier for the event - lower case ULID format. https://github.com/ulid/spec
+   * @example "evt_01aaaaaaaaaaaaaaaaaaaaaaaa"
+   */
+  id: string
+  /**
+   * Unix timestamp (ms) for when the event was created.
+   * @example 1634567890123
+   */
+  timestamp: number
+  /** @example "default" */
+  session: string
+  /**
+   * Metadata for the session.
+   * @example {"user.id":"123","user.email":"email@example.com"}
+   */
+  metadata?: object
+  /** @example "WEBJS" */
+  engine: 'WEBJS' | 'WPP' | 'NOWEB' | 'GOWS'
+  /**
+   * When a participant sets or removes their member tag in a group
+   * @default "group.v2.participants.tag"
+   */
+  event:
+    | 'session.status'
+    | 'message'
+    | 'message.reaction'
+    | 'message.any'
+    | 'message.ack'
+    | 'message.ack.group'
+    | 'message.waiting'
+    | 'message.revoked'
+    | 'message.edited'
+    | 'state.change'
+    | 'group.join'
+    | 'group.leave'
+    | 'group.v2.join'
+    | 'group.v2.leave'
+    | 'group.v2.update'
+    | 'group.v2.participants'
+    | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
+    | 'presence.update'
+    | 'poll.vote'
+    | 'poll.vote.failed'
+    | 'chat.archive'
+    | 'call.received'
+    | 'call.accepted'
+    | 'call.rejected'
+    | 'label.upsert'
+    | 'label.deleted'
+    | 'label.chat.added'
+    | 'label.chat.deleted'
+    | 'event.response'
+    | 'event.response.failed'
+    | 'engine.event'
+  payload: GroupV2ParticipantsTagEvent
   me?: MeInfo
   environment: WAHAEnvironment
 }
@@ -3283,6 +3418,7 @@ export interface WAHAWebhookPresenceUpdate {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3384,6 +3520,7 @@ export interface WAHAWebhookPollVote {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3445,6 +3582,7 @@ export interface WAHAWebhookPollVoteFailed {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3513,6 +3651,7 @@ export interface WAHAWebhookChatArchive {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3588,6 +3727,7 @@ export interface WAHAWebhookCallReceived {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3649,6 +3789,7 @@ export interface WAHAWebhookCallAccepted {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3710,6 +3851,7 @@ export interface WAHAWebhookCallRejected {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3771,6 +3913,7 @@ export interface WAHAWebhookLabelUpsert {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3832,6 +3975,7 @@ export interface WAHAWebhookLabelDeleted {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3907,6 +4051,7 @@ export interface WAHAWebhookLabelChatAdded {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -3968,6 +4113,7 @@ export interface WAHAWebhookLabelChatDeleted {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -4074,6 +4220,7 @@ export interface WAHAWebhookEventResponse {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -4135,6 +4282,7 @@ export interface WAHAWebhookEventResponseFailed {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -4201,6 +4349,7 @@ export interface WAHAWebhookEngineEvent {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -4263,6 +4412,7 @@ export interface WAHAWebhookGroupJoin {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -4325,6 +4475,7 @@ export interface WAHAWebhookGroupLeave {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
@@ -4387,6 +4538,7 @@ export interface WAHAWebhookStateChange {
     | 'group.v2.update'
     | 'group.v2.participants'
     | 'group.v2.participants.join-request'
+    | 'group.v2.participants.tag'
     | 'presence.update'
     | 'poll.vote'
     | 'poll.vote.failed'
