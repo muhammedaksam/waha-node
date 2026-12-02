@@ -63,6 +63,21 @@ import {
   SessionStartDeprecatedRequest,
   SessionStopDeprecatedRequest,
   SessionLogoutDeprecatedRequest,
+  ProxyInfo,
+  SessionProxyConnectRequest,
+  ProxyProbeError,
+  ProxyConnectResult,
+  SessionProxyHttpRequest,
+  ProxyHttpResult,
+  SessionProxyExitIpRequest,
+  ProxyExitIpResult,
+  SessionProxyWebSocketRequest,
+  ProxyWebSocketResult,
+  ProxyRequest,
+  ProxyConnectRequest,
+  ProxyHttpRequest,
+  ProxyExitIpRequest,
+  ProxyWebSocketRequest,
   MyProfile,
   ProfileNameRequest,
   Result,
@@ -292,7 +307,7 @@ export class Chats<SecurityDataType = unknown> extends HttpClient<SecurityDataTy
       offset?: number
       /**
        * Filter by chat ids
-       * @example ["111111111@c.us"]
+       * @example ["111111111111111@lid"]
        */
       ids?: string[]
     },

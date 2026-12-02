@@ -63,6 +63,21 @@ import {
   SessionStartDeprecatedRequest,
   SessionStopDeprecatedRequest,
   SessionLogoutDeprecatedRequest,
+  ProxyInfo,
+  SessionProxyConnectRequest,
+  ProxyProbeError,
+  ProxyConnectResult,
+  SessionProxyHttpRequest,
+  ProxyHttpResult,
+  SessionProxyExitIpRequest,
+  ProxyExitIpResult,
+  SessionProxyWebSocketRequest,
+  ProxyWebSocketResult,
+  ProxyRequest,
+  ProxyConnectRequest,
+  ProxyHttpRequest,
+  ProxyExitIpRequest,
+  ProxyWebSocketRequest,
   MyProfile,
   ProfileNameRequest,
   Result,
@@ -274,7 +289,7 @@ export class Contacts<SecurityDataType = unknown> extends HttpClient<SecurityDat
    */
   contactsControllerGet = (
     query: {
-      /** @example "11111111111@c.us" */
+      /** @example "111111111111111@lid" */
       contactId: string
       /** @default "default" */
       session: string
@@ -328,7 +343,7 @@ export class Contacts<SecurityDataType = unknown> extends HttpClient<SecurityDat
    */
   contactsControllerGetAbout = (
     query: {
-      /** @example "11111111111@c.us" */
+      /** @example "111111111111111@lid" */
       contactId: string
       /** @default "default" */
       session: string
@@ -353,7 +368,7 @@ export class Contacts<SecurityDataType = unknown> extends HttpClient<SecurityDat
    */
   contactsControllerGetProfilePicture = (
     query: {
-      /** @example "11111111111@c.us" */
+      /** @example "111111111111111@lid" */
       contactId: string
       /**
        * Refresh the picture from the server (24h cache by default). Do not refresh if not needed, you can get rate limit error

@@ -292,6 +292,11 @@ export interface ChatWootConversationsConfig {
    */
   markAsRead?: boolean
   /**
+   * Mark ChatWoot conversations as seen by the agent (clear the unread count) when you reply from the phone. Enabled by default.
+   * @default true
+   */
+  markAsReadOnPhoneReply?: boolean
+  /**
    * Update Chatwoot message status (delivered/read) for messages sent from Chatwoot using WhatsApp acks. Disabled by default
    * @default false
    */
@@ -445,7 +450,7 @@ export interface MessageCappingData {
 }
 
 export interface MeInfo {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   id: string
   /** @example "123123@lid" */
   lid?: string
@@ -462,7 +467,15 @@ export interface MeInfo {
 }
 
 export interface ProxyConfig {
-  /** @example "localhost:3128" */
+  /**
+   * Proxy scheme
+   * @example "http"
+   */
+  scheme?: 'http' | 'https' | 'socks5'
+  /**
+   * Proxy server address in host:port format
+   * @example "localhost:3128"
+   */
   server: string
   /** @example null */
   username?: string
@@ -733,8 +746,267 @@ export interface SessionLogoutDeprecatedRequest {
   name: string
 }
 
+export interface ProxyInfo {
+  /**
+   * Where the proxy comes from - the session config, the WHATSAPP_PROXY_SERVER environment or the request body.
+   * @example "session"
+   */
+  source: 'session' | 'environment' | 'request'
+  /**
+   * The proxy URL, without credentials.
+   * @example "http://proxy.example.com:3128"
+   */
+  url: string
+  /** @example null */
+  username: string | null
+}
+
+export interface SessionProxyConnectRequest {
+  /**
+   * How long to wait, in milliseconds.
+   * @default 10000
+   */
+  timeout?: number
+}
+
+export interface ProxyProbeError {
+  /** @example "PROXY_AUTH_FAILED" */
+  code:
+    | 'PROXY_AUTH_FAILED'
+    | 'PROXY_CONNECTION_REFUSED'
+    | 'PROXY_HOST_NOT_FOUND'
+    | 'PROXY_TIMEOUT'
+    | 'PROXY_REJECTED'
+    | 'PROXY_DISCONNECTED'
+    | 'PROXY_INVALID'
+    | 'PROXY_FAILED'
+  /** @example "The proxy refused the username or password (407)" */
+  message: string
+}
+
+export interface ProxyConnectResult {
+  /** The probe passed. */
+  ok: boolean
+  error: ProxyProbeError | null
+  /**
+   * Time to open the connection to the proxy, in milliseconds.
+   * @example 45
+   */
+  latency: number | null
+  /**
+   * The IP address the connection was opened to.
+   * @example "203.0.113.5"
+   */
+  address: string | null
+  /**
+   * The port the connection was opened to.
+   * @example 3128
+   */
+  port: number | null
+}
+
+export interface SessionProxyHttpRequest {
+  /**
+   * How long to wait, in milliseconds.
+   * @default 10000
+   */
+  timeout?: number
+  /**
+   * The server to reach through the proxy with one request. Any HTTP answer counts as reachable.
+   * @default "https://web.whatsapp.com/"
+   */
+  url?: string
+  /**
+   * The request method.
+   * @default "HEAD"
+   */
+  method?: 'GET' | 'HEAD'
+}
+
+export interface ProxyHttpResult {
+  /** The probe passed. */
+  ok: boolean
+  error: ProxyProbeError | null
+  /** @example "https://web.whatsapp.com/" */
+  url: string
+  /** @example "HEAD" */
+  method: 'GET' | 'HEAD'
+  /**
+   * The HTTP status the server answered with.
+   * @example 200
+   */
+  status: number | null
+  /**
+   * Round trip to the server through the proxy, in milliseconds.
+   * @example 230
+   */
+  latency: number | null
+  /**
+   * What the server answered, up to 16 KB - to see a block page. Empty for HEAD.
+   * @example ""
+   */
+  body: string | null
+}
+
+export interface SessionProxyExitIpRequest {
+  /**
+   * How long to wait, in milliseconds.
+   * @default 10000
+   */
+  timeout?: number
+  /**
+   * Where to read the exit IP from, through the proxy. The answer can be the plain IP, an "ip={ip}" line or JSON with "ip".
+   * @default "https://ifconfig.me/ip"
+   */
+  url?: string
+}
+
+export interface ProxyExitIpResult {
+  /** The probe passed. */
+  ok: boolean
+  error: ProxyProbeError | null
+  /**
+   * The address the internet sees behind the proxy.
+   * @example "203.0.113.10"
+   */
+  ip: string | null
+  /** @example "https://ifconfig.me/ip" */
+  url: string
+}
+
+export interface SessionProxyWebSocketRequest {
+  /**
+   * How long to wait, in milliseconds.
+   * @default 10000
+   */
+  timeout?: number
+  /**
+   * The WebSocket server to hold a connection to, through the proxy.
+   * @default "wss://echo.websocket.org"
+   */
+  url?: string
+  /**
+   * How long to keep the connection open, in milliseconds.
+   * @min 1000
+   * @max 600000
+   * @default 40000
+   */
+  duration?: number
+  /**
+   * Send a message every N milliseconds while connected, like the WhatsApp keepalive. 0 = keep it idle.
+   * @min 0
+   * @max 600000
+   * @default 0
+   * @example 30000
+   */
+  pingInterval?: number
+}
+
+export interface ProxyWebSocketResult {
+  /** The probe passed. */
+  ok: boolean
+  error: ProxyProbeError | null
+  /** @example "wss://echo.websocket.org" */
+  url: string
+  /**
+   * How long the connection stayed open, in milliseconds. Equals the requested duration when ok, shorter when the proxy dropped it.
+   * @example 40000
+   */
+  duration: number | null
+  /**
+   * Messages sent while connected.
+   * @example 10
+   */
+  sent: number
+  /**
+   * Messages echoed back.
+   * @example 10
+   */
+  received: number
+}
+
+export interface ProxyRequest {
+  /** The proxy to check. */
+  proxy: ProxyConfig
+}
+
+export interface ProxyConnectRequest {
+  /** The proxy to check. */
+  proxy: ProxyConfig
+  /**
+   * How long to wait, in milliseconds.
+   * @default 10000
+   */
+  timeout?: number
+}
+
+export interface ProxyHttpRequest {
+  /** The proxy to check. */
+  proxy: ProxyConfig
+  /**
+   * How long to wait, in milliseconds.
+   * @default 10000
+   */
+  timeout?: number
+  /**
+   * The server to reach through the proxy with one request. Any HTTP answer counts as reachable.
+   * @default "https://web.whatsapp.com/"
+   */
+  url?: string
+  /**
+   * The request method.
+   * @default "HEAD"
+   */
+  method?: 'GET' | 'HEAD'
+}
+
+export interface ProxyExitIpRequest {
+  /** The proxy to check. */
+  proxy: ProxyConfig
+  /**
+   * How long to wait, in milliseconds.
+   * @default 10000
+   */
+  timeout?: number
+  /**
+   * Where to read the exit IP from, through the proxy. The answer can be the plain IP, an "ip={ip}" line or JSON with "ip".
+   * @default "https://ifconfig.me/ip"
+   */
+  url?: string
+}
+
+export interface ProxyWebSocketRequest {
+  /** The proxy to check. */
+  proxy: ProxyConfig
+  /**
+   * How long to wait, in milliseconds.
+   * @default 10000
+   */
+  timeout?: number
+  /**
+   * The WebSocket server to hold a connection to, through the proxy.
+   * @default "wss://echo.websocket.org"
+   */
+  url?: string
+  /**
+   * How long to keep the connection open, in milliseconds.
+   * @min 1000
+   * @max 600000
+   * @default 40000
+   */
+  duration?: number
+  /**
+   * Send a message every N milliseconds while connected, like the WhatsApp keepalive. 0 = keep it idle.
+   * @min 0
+   * @max 600000
+   * @default 0
+   * @example 30000
+   */
+  pingInterval?: number
+}
+
 export interface MyProfile {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   id: string
   /** @example "https://example.com/picture.jpg" */
   picture: string | null
@@ -794,7 +1066,7 @@ export interface ProfilePictureRequest {
 }
 
 export interface MessageTextRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * Pre-generated message id
@@ -808,7 +1080,7 @@ export interface MessageTextRequest {
    */
   mentions?: string[]
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -830,7 +1102,7 @@ export interface S3MediaData {
   Bucket: string
   /**
    * The key of the object in the S3 bucket
-   * @example "default/false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA.oga"
+   * @example "default/false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA.oga"
    */
   Key: string
 }
@@ -838,7 +1110,7 @@ export interface S3MediaData {
 export interface WAMedia {
   /**
    * The URL for the media in the message if any
-   * @example "http://localhost:3000/api/files/false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA.oga"
+   * @example "http://localhost:3000/api/files/false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA.oga"
    */
   url?: string
   /**
@@ -877,7 +1149,7 @@ export interface ReplyToMessage {
    * @example "AAAAAAAAAAAAAAAAAAAA"
    */
   id: string
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   participant?: string
   /** @example "Hello!" */
   body?: string
@@ -892,7 +1164,7 @@ export interface ReplyToMessage {
 export interface WAMessage {
   /**
    * Message ID
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   id: string
   /**
@@ -902,7 +1174,7 @@ export interface WAMessage {
   timestamp: number
   /**
    * ID for the Chat that this message was sent to, except if the message was sent by the current user
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   from: string
   /** Indicates if the message was sent by the current user */
@@ -917,7 +1189,7 @@ export interface WAMessage {
    * * ID for who this message is for.
    * * If the message is sent by the current user, it will be the Chat to which the message is being sent.
    * * If the message is sent by another user, it will be the ID for the current user.
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   to: string
   /** For groups - participant who sent the message */
@@ -931,7 +1203,7 @@ export interface WAMessage {
   /**
    * Use `media.url` instead! The URL for the media in the message if any
    * @deprecated
-   * @example "http://localhost:3000/api/files/false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA.oga"
+   * @example "http://localhost:3000/api/files/false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA.oga"
    */
   mediaUrl: string
   /** ACK status for the message */
@@ -944,13 +1216,18 @@ export interface WAMessage {
   location?: WALocation
   /** List of vCards contained in the message. */
   vCards?: string[]
+  /**
+   * Status posted to a group (Group Status), not a regular group message
+   * @example false
+   */
+  isGroupStatus?: boolean
   /** Message in a raw format that we get from WhatsApp. May be changed anytime, use it with caution! It depends a lot on the underlying backend. */
   _data?: object
   replyTo?: ReplyToMessage
 }
 
 export interface MessageImageRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   file: RemoteFile | BinaryFile
   /**
@@ -959,7 +1236,7 @@ export interface MessageImageRequest {
    */
   mentions?: string[]
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -969,7 +1246,7 @@ export interface MessageImageRequest {
 }
 
 export interface MessageFileRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   file: RemoteFile | BinaryFile
   /**
@@ -978,7 +1255,7 @@ export interface MessageFileRequest {
    */
   mentions?: string[]
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1016,11 +1293,11 @@ export interface VoiceRemoteFile {
 }
 
 export interface MessageVoiceRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   file: VoiceRemoteFile | VoiceBinaryFile
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1067,7 +1344,7 @@ export interface VideoBinaryFile {
 }
 
 export interface MessageVideoRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   file: VideoRemoteFile | VideoBinaryFile
   /**
@@ -1076,7 +1353,7 @@ export interface MessageVideoRequest {
    */
   mentions?: string[]
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1097,11 +1374,11 @@ export interface MessageVideoRequest {
 }
 
 export interface MessageStickerRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   file: RemoteFile | BinaryFile
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1134,7 +1411,7 @@ export interface LinkPreviewData {
 }
 
 export interface MessageLinkCustomPreviewRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * The text to send. MUST include the URL provided in preview.url
@@ -1142,7 +1419,7 @@ export interface MessageLinkCustomPreviewRequest {
    */
   text: string
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1169,7 +1446,7 @@ export interface Button {
 }
 
 export interface SendButtonsRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /** @example "How are you?" */
   header: string
@@ -1214,12 +1491,12 @@ export interface SendListMessage {
 }
 
 export interface SendListRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /** @example {"title":"Simple Menu","description":"Please choose an option","footer":"Thank you!","button":"Choose","sections":[{"title":"Main","rows":[{"title":"Option 1","rowId":"option1","description":null},{"title":"Option 2","rowId":"option2","description":null},{"title":"Option 3","rowId":"option3","description":null}]}]} */
   message: SendListMessage
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1228,7 +1505,7 @@ export interface SendListRequest {
 }
 
 export interface MessageForwardRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * Pre-generated message id
@@ -1236,41 +1513,47 @@ export interface MessageForwardRequest {
    * @example "BBBBBBBBBBBBBBBBB"
    */
   id?: string
-  /** @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA" */
+  /** @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA" */
   messageId: string
   /** @default "default" */
   session: string
 }
 
 export interface SendSeenRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * @deprecated
    * @example null
    */
   messageId?: string
-  /** @example ["false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"] */
+  /** @example ["false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"] */
   messageIds?: string[]
   /**
    * NOWEB engine only - the ID of the user that sent the message (undefined for individual chats)
    * @default null
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   participant?: string
+  /**
+   * Receipt type. 'played' marks voice notes, video notes and view once media as played, requires messageIds
+   * @default "read"
+   * @example "read"
+   */
+  type?: 'read' | 'played'
   /** @default "default" */
   session: string
 }
 
 export interface ChatRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /** @default "default" */
   session: string
 }
 
 export interface MessageReactionRequest {
-  /** @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA" */
+  /** @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA" */
   messageId: string
   /**
    * Emoji to react with. Send an empty string to remove the reaction
@@ -1282,9 +1565,9 @@ export interface MessageReactionRequest {
 }
 
 export interface MessageStarRequest {
-  /** @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA" */
+  /** @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA" */
   messageId: string
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   star: boolean
   /** @default "default" */
@@ -1304,7 +1587,7 @@ export interface MessagePoll {
 }
 
 export interface MessagePollRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * Pre-generated message id
@@ -1313,7 +1596,7 @@ export interface MessagePollRequest {
    */
   id?: string
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1323,11 +1606,11 @@ export interface MessagePollRequest {
 }
 
 export interface MessagePollVoteRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * The ID of the poll message. Format: {fromMe}_{chatID}_{messageId}[_{participant}] or just ID for GOWS
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   pollMessageId: string
   /**
@@ -1341,7 +1624,7 @@ export interface MessagePollVoteRequest {
 }
 
 export interface MessageLocationRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * Pre-generated message id
@@ -1356,7 +1639,7 @@ export interface MessageLocationRequest {
   /** @example "Our office" */
   title: string
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1403,7 +1686,7 @@ export interface VCardContact {
 }
 
 export interface MessageContactVcardRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * Pre-generated message id
@@ -1413,7 +1696,7 @@ export interface MessageContactVcardRequest {
   id?: string
   contacts: (VCardContact | Contact)[]
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1422,10 +1705,10 @@ export interface MessageContactVcardRequest {
 }
 
 export interface MessageButtonReply {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   replyTo?: string
@@ -1447,7 +1730,7 @@ export interface WANumberExistResult {
 }
 
 export interface MessageReplyRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * Pre-generated message id
@@ -1461,7 +1744,7 @@ export interface MessageReplyRequest {
    */
   mentions?: string[]
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -1476,7 +1759,7 @@ export interface MessageReplyRequest {
 }
 
 export interface MessageLinkPreviewRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
    * Pre-generated message id
@@ -1521,7 +1804,7 @@ export interface GetChatsOverviewParams {
 export interface OverviewFilter {
   /**
    * Filter by chat ids
-   * @example ["111111111@c.us"]
+   * @example ["111111111111111@lid"]
    */
   ids?: string[]
 }
@@ -1563,7 +1846,7 @@ export interface EditMessageRequest {
 }
 
 export interface RejectCallRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   from: string
   /**
    * Call ID
@@ -1713,6 +1996,12 @@ export interface TextStatus {
    * @example null
    */
   contacts?: string[]
+  /**
+   * Allow contacts to reshare the status
+   * @default true
+   * @example true
+   */
+  canBeReshared?: boolean
   /** @default "Have a look! https://github.com/" */
   text: string
   /** @default "#38b42f" */
@@ -1738,6 +2027,12 @@ export interface ImageStatus {
    */
   contacts?: string[]
   file: RemoteFile | BinaryFile
+  /**
+   * Allow contacts to reshare the status
+   * @default true
+   * @example true
+   */
+  canBeReshared?: boolean
   caption?: string
 }
 
@@ -1759,6 +2054,12 @@ export interface VoiceStatus {
    * @example true
    */
   convert: boolean
+  /**
+   * Allow contacts to reshare the status
+   * @default true
+   * @example true
+   */
+  canBeReshared?: boolean
   /** @default "#38b42f" */
   backgroundColor: string
 }
@@ -1781,6 +2082,12 @@ export interface VideoStatus {
    * @example true
    */
   convert: boolean
+  /**
+   * Allow contacts to reshare the status
+   * @default true
+   * @example true
+   */
+  canBeReshared?: boolean
   caption?: string
 }
 
@@ -1863,7 +2170,7 @@ export interface SetLabelsRequest {
 }
 
 export interface ContactRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   contactId: string
   /** @default "default" */
   session: string
@@ -1959,7 +2266,7 @@ export interface SettingsMembershipApproval {
 export interface GroupJoinRequest {
   /**
    * ID of the user requesting to join the group
-   * @example "123456789@c.us"
+   * @example "123456789@lid"
    */
   requesterId: string
   /**
@@ -1969,7 +2276,7 @@ export interface GroupJoinRequest {
   requesterPn?: string | null
   /**
    * ID of the user who created the request
-   * @example "123456789@c.us"
+   * @example "123456789@lid"
    */
   addedById: string | null
   /**
@@ -1996,7 +2303,7 @@ export interface ParticipantsRequest {
 export interface GroupJoinRequestResult {
   /**
    * ID of the participant the action was applied to
-   * @example "123456789@c.us"
+   * @example "123456789@lid"
    */
   requesterId: string | null
   /** @example true */
@@ -2046,7 +2353,7 @@ export interface GroupMemberTagRequest {
 export interface WAHASessionPresence {
   /**
    * Chat ID - either group id or contact id. Required for chat-related presence statuses; omit for ONLINE/OFFLINE.
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   chatId?: string
   presence: 'offline' | 'online' | 'typing' | 'recording' | 'paused'
@@ -2055,7 +2362,7 @@ export interface WAHASessionPresence {
 export interface WAHAPresenceData {
   /**
    * Chat ID - participant or contact id
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   participant: string
   /** @example 1686568773 */
@@ -2066,7 +2373,7 @@ export interface WAHAPresenceData {
 export interface WAHAChatPresences {
   /**
    * Chat ID - either group id or contact id
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   id: string
   presences: WAHAPresenceData[]
@@ -2111,10 +2418,10 @@ export interface EventMessage {
 }
 
 export interface EventMessageRequest {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   chatId: string
   /**
-   * The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA
+   * The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA
    * @example null
    */
   reply_to?: string
@@ -2371,7 +2678,7 @@ export interface WAReaction {
   text: string
   /**
    * Message ID for the message to react to
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   messageId: string
 }
@@ -2379,7 +2686,7 @@ export interface WAReaction {
 export interface WAMessageReaction {
   /**
    * Message ID
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   id: string
   /**
@@ -2389,7 +2696,7 @@ export interface WAMessageReaction {
   timestamp: number
   /**
    * ID for the Chat that this message was sent to, except if the message was sent by the current user
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   from: string
   /** Indicates if the message was sent by the current user */
@@ -2404,13 +2711,15 @@ export interface WAMessageReaction {
    * * ID for who this message is for.
    * * If the message is sent by the current user, it will be the Chat to which the message is being sent.
    * * If the message is sent by another user, it will be the ID for the current user.
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   to: string
   /** For groups - participant who sent the message */
   participant: string
   /** Reaction to the message. Either the reaction (emoji) or empty string to remove the reaction */
   reaction: WAReaction
+  /** Reaction message in a raw format that we get from WhatsApp. May be changed anytime, use it with caution! It depends a lot on the underlying backend. */
+  _data?: object
 }
 
 export interface WAHAWebhookMessageReaction {
@@ -2540,14 +2849,14 @@ export interface WAHAWebhookMessageAny {
 export interface WAMessageAckBody {
   /**
    * Message ID
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   id: string
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   from: string
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   to: string
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   participant: string
   fromMe: boolean
   ack: -1 | 0 | 1 | 2 | 3 | 4
@@ -2755,7 +3064,7 @@ export interface WAHAWebhookMessageRevoked {
 export interface WAMessageEditedBody {
   /**
    * Message ID
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   id: string
   /**
@@ -2765,7 +3074,7 @@ export interface WAMessageEditedBody {
   timestamp: number
   /**
    * ID for the Chat that this message was sent to, except if the message was sent by the current user
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   from: string
   /** Indicates if the message was sent by the current user */
@@ -2780,7 +3089,7 @@ export interface WAMessageEditedBody {
    * * ID for who this message is for.
    * * If the message is sent by the current user, it will be the Chat to which the message is being sent.
    * * If the message is sent by another user, it will be the ID for the current user.
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   to: string
   /** For groups - participant who sent the message */
@@ -2794,7 +3103,7 @@ export interface WAMessageEditedBody {
   /**
    * Use `media.url` instead! The URL for the media in the message if any
    * @deprecated
-   * @example "http://localhost:3000/api/files/false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA.oga"
+   * @example "http://localhost:3000/api/files/false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA.oga"
    */
   mediaUrl: string
   /** ACK status for the message */
@@ -2807,6 +3116,11 @@ export interface WAMessageEditedBody {
   location?: WALocation
   /** List of vCards contained in the message. */
   vCards?: string[]
+  /**
+   * Status posted to a group (Group Status), not a regular group message
+   * @example false
+   */
+  isGroupStatus?: boolean
   /** Message in a raw format that we get from WhatsApp. May be changed anytime, use it with caution! It depends a lot on the underlying backend. */
   _data?: object
   /**
@@ -3441,7 +3755,7 @@ export interface WAHAWebhookPresenceUpdate {
 export interface PollVote {
   /**
    * Message ID
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   id: string
   /**
@@ -3463,7 +3777,7 @@ export interface PollVote {
 export interface MessageDestination {
   /**
    * Message ID
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   id: string
   to: string
@@ -3603,7 +3917,7 @@ export interface WAHAWebhookPollVoteFailed {
 }
 
 export interface ChatArchiveEvent {
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   id: string
   archived: boolean
   timestamp: number
@@ -3677,7 +3991,7 @@ export interface CallData {
    * @example "ABCDEFGABCDEFGABCDEFGABCDEFG"
    */
   id: string
-  /** @example "11111111111@c.us" */
+  /** @example "111111111111111@lid" */
   from?: string
   timestamp: number
   isVideo: boolean
@@ -4003,7 +4317,7 @@ export interface LabelChatAssociation {
   labelId: string
   /**
    * Chat ID
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   chatId: string
   label: Label | null
@@ -4142,7 +4456,7 @@ export interface EventResponse {
 export interface EventResponsePayload {
   /**
    * Message ID
-   * @example "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+   * @example "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
    */
   id: string
   /**
@@ -4152,7 +4466,7 @@ export interface EventResponsePayload {
   timestamp: number
   /**
    * ID for the Chat that this message was sent to, except if the message was sent by the current user
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   from: string
   /** Indicates if the message was sent by the current user */
@@ -4167,7 +4481,7 @@ export interface EventResponsePayload {
    * * ID for who this message is for.
    * * If the message is sent by the current user, it will be the Chat to which the message is being sent.
    * * If the message is sent by another user, it will be the ID for the current user.
-   * @example "11111111111@c.us"
+   * @example "111111111111111@lid"
    */
   to: string
   /** For groups - participant who sent the message */

@@ -834,6 +834,366 @@
         "security": [{ "api_key": [] }]
       }
     },
+    "/api/sessions/{session}/proxy/info": {
+      "post": {
+        "operationId": "SessionsProxyController_info",
+        "summary": "Get the session proxy",
+        "description": "Shows the proxy URL the session uses, without credentials.",
+        "parameters": [
+          {
+            "name": "session",
+            "required": true,
+            "in": "path",
+            "schema": { "default": "default" },
+            "description": "Session name"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyInfo" } }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyInfo" } }
+            }
+          }
+        },
+        "tags": ["🖥️ Sessions"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/sessions/{session}/proxy/probe/connect": {
+      "post": {
+        "operationId": "SessionsProxyController_connect",
+        "summary": "Check the proxy is reachable",
+        "description": "Connects to the proxy server to confirm it is reachable.",
+        "parameters": [
+          {
+            "name": "session",
+            "required": true,
+            "in": "path",
+            "schema": { "default": "default" },
+            "description": "Session name"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SessionProxyConnectRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProxyConnectResult" }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProxyConnectResult" }
+              }
+            }
+          }
+        },
+        "tags": ["🖥️ Sessions"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/sessions/{session}/proxy/probe/http": {
+      "post": {
+        "operationId": "SessionsProxyController_http",
+        "summary": "Check a website is reachable through the proxy",
+        "description": "Sends a request to a website through the proxy. Confirms the proxy accepts the credentials and reaches the internet.",
+        "parameters": [
+          {
+            "name": "session",
+            "required": true,
+            "in": "path",
+            "schema": { "default": "default" },
+            "description": "Session name"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SessionProxyHttpRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyHttpResult" } }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyHttpResult" } }
+            }
+          }
+        },
+        "tags": ["🖥️ Sessions"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/sessions/{session}/proxy/probe/exit-ip": {
+      "post": {
+        "operationId": "SessionsProxyController_exitIp",
+        "summary": "Check the exit IP of the proxy",
+        "description": "Reads the IP address the internet sees behind the proxy.",
+        "parameters": [
+          {
+            "name": "session",
+            "required": true,
+            "in": "path",
+            "schema": { "default": "default" },
+            "description": "Session name"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SessionProxyExitIpRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyExitIpResult" } }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyExitIpResult" } }
+            }
+          }
+        },
+        "tags": ["🖥️ Sessions"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/sessions/{session}/proxy/probe/websocket": {
+      "post": {
+        "operationId": "SessionsProxyController_websocket",
+        "summary": "Check the proxy keeps a WebSocket connection open",
+        "description": "Holds a WebSocket connection through the proxy for the duration, idle or with periodic messages. Catches proxies that drop long-lived connections.",
+        "parameters": [
+          {
+            "name": "session",
+            "required": true,
+            "in": "path",
+            "schema": { "default": "default" },
+            "description": "Session name"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SessionProxyWebSocketRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProxyWebSocketResult" }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProxyWebSocketResult" }
+              }
+            }
+          }
+        },
+        "tags": ["🖥️ Sessions"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/proxy/info": {
+      "post": {
+        "operationId": "ProxyController_info",
+        "summary": "Get the proxy URL",
+        "description": "Shows the proxy URL, without credentials.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ProxyRequest" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyInfo" } }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyInfo" } }
+            }
+          }
+        },
+        "tags": ["🌐 Proxy"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/proxy/probe/connect": {
+      "post": {
+        "operationId": "ProxyController_connect",
+        "summary": "Check the proxy is reachable",
+        "description": "Connects to the proxy server to confirm it is reachable.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ProxyConnectRequest" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProxyConnectResult" }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProxyConnectResult" }
+              }
+            }
+          }
+        },
+        "tags": ["🌐 Proxy"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/proxy/probe/http": {
+      "post": {
+        "operationId": "ProxyController_http",
+        "summary": "Check a website is reachable through the proxy",
+        "description": "Sends a request to a website through the proxy. Confirms the proxy accepts the credentials and reaches the internet.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ProxyHttpRequest" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyHttpResult" } }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyHttpResult" } }
+            }
+          }
+        },
+        "tags": ["🌐 Proxy"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/proxy/probe/exit-ip": {
+      "post": {
+        "operationId": "ProxyController_exitIp",
+        "summary": "Check the exit IP of the proxy",
+        "description": "Reads the IP address the internet sees behind the proxy.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ProxyExitIpRequest" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyExitIpResult" } }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProxyExitIpResult" } }
+            }
+          }
+        },
+        "tags": ["🌐 Proxy"],
+        "security": [{ "api_key": [] }]
+      }
+    },
+    "/api/proxy/probe/websocket": {
+      "post": {
+        "operationId": "ProxyController_websocket",
+        "summary": "Check the proxy keeps a WebSocket connection open",
+        "description": "Holds a WebSocket connection through the proxy for the duration, idle or with periodic messages. Catches proxies that drop long-lived connections.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ProxyWebSocketRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProxyWebSocketResult" }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProxyWebSocketResult" }
+              }
+            }
+          }
+        },
+        "tags": ["🌐 Proxy"],
+        "security": [{ "api_key": [] }]
+      }
+    },
     "/api/{session}/profile": {
       "get": {
         "operationId": "ProfileController_getMyProfile",
@@ -1124,7 +1484,7 @@
                   "summary": "From URL",
                   "value": {
                     "session": "default",
-                    "chatId": "11111111111@c.us",
+                    "chatId": "111111111111111@lid",
                     "reply_to": null,
                     "file": { "url": "https://www.gstatic.com/webp/gallery/1.webp" }
                   }
@@ -1133,7 +1493,7 @@
                   "summary": "From base64 WebP",
                   "value": {
                     "session": "default",
-                    "chatId": "11111111111@c.us",
+                    "chatId": "111111111111111@lid",
                     "reply_to": null,
                     "file": { "mimetype": "image/webp", "data": "your-base64-data-of-webp" }
                   }
@@ -1465,7 +1825,7 @@
             "name": "chatId",
             "required": true,
             "in": "query",
-            "schema": { "example": "11111111111@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           {
             "name": "session",
@@ -1707,7 +2067,7 @@
             "in": "query",
             "description": "Filter by chat ids",
             "schema": {
-              "example": ["111111111@c.us"],
+              "example": ["111111111111111@lid"],
               "type": "array",
               "items": { "type": "string" }
             }
@@ -1781,7 +2141,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": { "200": { "description": "" } },
@@ -1918,7 +2278,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": {
@@ -1950,7 +2310,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": { "200": { "description": "" } },
@@ -1989,7 +2349,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": {
@@ -2044,7 +2404,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           { "name": "messageId", "required": true, "in": "path", "schema": { "type": "string" } }
         ],
@@ -2075,14 +2435,14 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           {
             "name": "messageId",
             "required": true,
             "in": "path",
             "description": "Message ID in format <code>{fromMe}_{chat}_{message_id}[_{participant}]</code>",
-            "schema": { "example": "true_123456789@c.us_BAE6A33293978B16", "type": "string" }
+            "schema": { "example": "true_111111111111111@lid_BAE6A33293978B16", "type": "string" }
           }
         ],
         "responses": { "200": { "description": "" } },
@@ -2105,14 +2465,14 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           {
             "name": "messageId",
             "required": true,
             "in": "path",
             "description": "Message ID in format <code>{fromMe}_{chat}_{message_id}[_{participant}]</code>",
-            "schema": { "example": "true_123456789@c.us_BAE6A33293978B16", "type": "string" }
+            "schema": { "example": "true_111111111111111@lid_BAE6A33293978B16", "type": "string" }
           }
         ],
         "requestBody": {
@@ -2143,7 +2503,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           { "name": "messageId", "required": true, "in": "path", "schema": { "type": "string" } }
         ],
@@ -2175,7 +2535,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           { "name": "messageId", "required": true, "in": "path", "schema": { "type": "string" } }
         ],
@@ -2201,7 +2561,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": {
@@ -2231,7 +2591,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": {
@@ -2261,7 +2621,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": {
@@ -3001,7 +3361,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": {
@@ -3033,7 +3393,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "requestBody": {
@@ -3109,7 +3469,7 @@
             "name": "contactId",
             "required": true,
             "in": "query",
-            "schema": { "example": "11111111111@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           {
             "name": "session",
@@ -3166,7 +3526,7 @@
             "name": "contactId",
             "required": true,
             "in": "query",
-            "schema": { "example": "11111111111@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           {
             "name": "session",
@@ -3190,7 +3550,7 @@
             "name": "contactId",
             "required": true,
             "in": "query",
-            "schema": { "example": "11111111111@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           },
           {
             "name": "refresh",
@@ -3287,7 +3647,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "requestBody": {
@@ -4782,7 +5142,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": {
@@ -4814,7 +5174,7 @@
             "required": true,
             "in": "path",
             "description": "Chat ID",
-            "schema": { "example": "123456789@c.us", "type": "string" }
+            "schema": { "example": "111111111111111@lid", "type": "string" }
           }
         ],
         "responses": { "201": { "description": "" } },
@@ -5683,7 +6043,7 @@
   "info": {
     "title": "WAHA - WhatsApp HTTP API",
     "description": "<b>WhatsApp HTTP API</b> that you can run in a click!<br/><a href=\"/dashboard\"><b>📊 Dashboard</b></a><br/><br/>Learn more:<ul><li><a href=\"https://waha.devlike.pro/\" target=\"_blank\">Documentation</a></li><li><a href=\"https://waha.devlike.pro/docs/how-to/engines/#features\" target=\"_blank\">Supported features in engines</a></li><li><a href=\"https://github.com/devlikeapro/waha\" target=\"_blank\">GitHub - WAHA Core</a></li><li><a href=\"https://github.com/devlikeapro/waha-plus\" target=\"_blank\">GitHub - WAHA Plus</a></li></ul><p>Support the project and get WAHA Plus version!</p><ul><li><a href=\"https://waha.devlike.pro/docs/how-to/plus-version/\" target=\"_blank\">WAHA Plus</a></li><li><a href=\"https://patreon.com/wa_http_api/\" target=\"_blank\">Patreon</a></li><li><a href=\"https://boosty.to/wa-http-api/\" target=\"_blank\">Boosty</a></li><li><a href=\"https://portal.devlike.pro/\" target=\"_blank\">Patron Portal</a></li></ul>",
-    "version": "2026.10.1",
+    "version": "2026.11.1",
     "contact": {}
   },
   "tags": [
@@ -5709,6 +6069,10 @@
     },
     { "name": "🖼️ Media", "description": "Media methods" },
     { "name": "🧩 Apps", "description": "Applications (built-in integrations)" },
+    {
+      "name": "🌐 Proxy",
+      "description": "Check a proxy configuration against what WhatsApp needs"
+    },
     {
       "name": "🧩 Apps: Phone Numbers: Argentina",
       "description": "Resolve Argentine phone numbers (with and without the mobile 9)"
@@ -6080,6 +6444,11 @@
             "default": true,
             "description": "Process message.ack events to mark ChatWoot conversations as read. Enabled by default."
           },
+          "markAsReadOnPhoneReply": {
+            "type": "boolean",
+            "default": true,
+            "description": "Mark ChatWoot conversations as seen by the agent (clear the unread count) when you reply from the phone. Enabled by default."
+          },
           "syncMessageStatus": {
             "type": "boolean",
             "default": false,
@@ -6285,7 +6654,7 @@
       "MeInfo": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "example": "11111111111@c.us" },
+          "id": { "type": "string", "example": "111111111111111@lid" },
           "lid": { "type": "string", "example": "123123@lid" },
           "jid": {
             "type": "string",
@@ -6309,7 +6678,17 @@
       "ProxyConfig": {
         "type": "object",
         "properties": {
-          "server": { "type": "string", "example": "localhost:3128" },
+          "scheme": {
+            "enum": ["http", "https", "socks5"],
+            "type": "string",
+            "description": "Proxy scheme",
+            "example": "http"
+          },
+          "server": {
+            "type": "string",
+            "description": "Proxy server address in host:port format",
+            "example": "localhost:3128"
+          },
           "username": { "type": "string", "example": null },
           "password": { "type": "string", "example": null }
         },
@@ -6647,10 +7026,336 @@
         },
         "required": ["name"]
       },
+      "ProxyInfo": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "enum": ["session", "environment", "request"],
+            "type": "string",
+            "description": "Where the proxy comes from - the session config, the WHATSAPP_PROXY_SERVER environment or the request body.",
+            "example": "session"
+          },
+          "url": {
+            "type": "string",
+            "description": "The proxy URL, without credentials.",
+            "example": "http://proxy.example.com:3128"
+          },
+          "username": { "type": "string", "nullable": true, "example": null }
+        },
+        "required": ["source", "url", "username"]
+      },
+      "SessionProxyConnectRequest": {
+        "type": "object",
+        "properties": {
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "description": "How long to wait, in milliseconds."
+          }
+        }
+      },
+      "ProxyProbeError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "PROXY_AUTH_FAILED",
+              "PROXY_CONNECTION_REFUSED",
+              "PROXY_HOST_NOT_FOUND",
+              "PROXY_TIMEOUT",
+              "PROXY_REJECTED",
+              "PROXY_DISCONNECTED",
+              "PROXY_INVALID",
+              "PROXY_FAILED"
+            ],
+            "type": "string",
+            "example": "PROXY_AUTH_FAILED"
+          },
+          "message": {
+            "type": "string",
+            "example": "The proxy refused the username or password (407)"
+          }
+        },
+        "required": ["code", "message"]
+      },
+      "ProxyConnectResult": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean", "description": "The probe passed." },
+          "error": {
+            "nullable": true,
+            "allOf": [{ "$ref": "#/components/schemas/ProxyProbeError" }]
+          },
+          "latency": {
+            "type": "number",
+            "nullable": true,
+            "description": "Time to open the connection to the proxy, in milliseconds.",
+            "example": 45
+          },
+          "address": {
+            "type": "string",
+            "nullable": true,
+            "description": "The IP address the connection was opened to.",
+            "example": "203.0.113.5"
+          },
+          "port": {
+            "type": "number",
+            "nullable": true,
+            "description": "The port the connection was opened to.",
+            "example": 3128
+          }
+        },
+        "required": ["ok", "error", "latency", "address", "port"]
+      },
+      "SessionProxyHttpRequest": {
+        "type": "object",
+        "properties": {
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "description": "How long to wait, in milliseconds."
+          },
+          "url": {
+            "type": "string",
+            "default": "https://web.whatsapp.com/",
+            "description": "The server to reach through the proxy with one request. Any HTTP answer counts as reachable."
+          },
+          "method": {
+            "default": "HEAD",
+            "enum": ["GET", "HEAD"],
+            "type": "string",
+            "description": "The request method."
+          }
+        }
+      },
+      "ProxyHttpResult": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean", "description": "The probe passed." },
+          "error": {
+            "nullable": true,
+            "allOf": [{ "$ref": "#/components/schemas/ProxyProbeError" }]
+          },
+          "url": { "type": "string", "example": "https://web.whatsapp.com/" },
+          "method": { "enum": ["GET", "HEAD"], "type": "string", "example": "HEAD" },
+          "status": {
+            "type": "number",
+            "nullable": true,
+            "description": "The HTTP status the server answered with.",
+            "example": 200
+          },
+          "latency": {
+            "type": "number",
+            "nullable": true,
+            "description": "Round trip to the server through the proxy, in milliseconds.",
+            "example": 230
+          },
+          "body": {
+            "type": "string",
+            "nullable": true,
+            "description": "What the server answered, up to 16 KB - to see a block page. Empty for HEAD.",
+            "example": ""
+          }
+        },
+        "required": ["ok", "error", "url", "method", "status", "latency", "body"]
+      },
+      "SessionProxyExitIpRequest": {
+        "type": "object",
+        "properties": {
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "description": "How long to wait, in milliseconds."
+          },
+          "url": {
+            "type": "string",
+            "default": "https://ifconfig.me/ip",
+            "description": "Where to read the exit IP from, through the proxy. The answer can be the plain IP, an \"ip={ip}\" line or JSON with \"ip\"."
+          }
+        }
+      },
+      "ProxyExitIpResult": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean", "description": "The probe passed." },
+          "error": {
+            "nullable": true,
+            "allOf": [{ "$ref": "#/components/schemas/ProxyProbeError" }]
+          },
+          "ip": {
+            "type": "string",
+            "nullable": true,
+            "description": "The address the internet sees behind the proxy.",
+            "example": "203.0.113.10"
+          },
+          "url": { "type": "string", "example": "https://ifconfig.me/ip" }
+        },
+        "required": ["ok", "error", "ip", "url"]
+      },
+      "SessionProxyWebSocketRequest": {
+        "type": "object",
+        "properties": {
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "description": "How long to wait, in milliseconds."
+          },
+          "url": {
+            "type": "string",
+            "default": "wss://echo.websocket.org",
+            "description": "The WebSocket server to hold a connection to, through the proxy."
+          },
+          "duration": {
+            "type": "number",
+            "default": 40000,
+            "minimum": 1000,
+            "maximum": 600000,
+            "description": "How long to keep the connection open, in milliseconds."
+          },
+          "pingInterval": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 600000,
+            "description": "Send a message every N milliseconds while connected, like the WhatsApp keepalive. 0 = keep it idle.",
+            "example": 30000
+          }
+        }
+      },
+      "ProxyWebSocketResult": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean", "description": "The probe passed." },
+          "error": {
+            "nullable": true,
+            "allOf": [{ "$ref": "#/components/schemas/ProxyProbeError" }]
+          },
+          "url": { "type": "string", "example": "wss://echo.websocket.org" },
+          "duration": {
+            "type": "number",
+            "nullable": true,
+            "description": "How long the connection stayed open, in milliseconds. Equals the requested duration when ok, shorter when the proxy dropped it.",
+            "example": 40000
+          },
+          "sent": {
+            "type": "number",
+            "description": "Messages sent while connected.",
+            "example": 10
+          },
+          "received": { "type": "number", "description": "Messages echoed back.", "example": 10 }
+        },
+        "required": ["ok", "error", "url", "duration", "sent", "received"]
+      },
+      "ProxyRequest": {
+        "type": "object",
+        "properties": {
+          "proxy": {
+            "description": "The proxy to check.",
+            "allOf": [{ "$ref": "#/components/schemas/ProxyConfig" }]
+          }
+        },
+        "required": ["proxy"]
+      },
+      "ProxyConnectRequest": {
+        "type": "object",
+        "properties": {
+          "proxy": {
+            "description": "The proxy to check.",
+            "allOf": [{ "$ref": "#/components/schemas/ProxyConfig" }]
+          },
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "description": "How long to wait, in milliseconds."
+          }
+        },
+        "required": ["proxy"]
+      },
+      "ProxyHttpRequest": {
+        "type": "object",
+        "properties": {
+          "proxy": {
+            "description": "The proxy to check.",
+            "allOf": [{ "$ref": "#/components/schemas/ProxyConfig" }]
+          },
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "description": "How long to wait, in milliseconds."
+          },
+          "url": {
+            "type": "string",
+            "default": "https://web.whatsapp.com/",
+            "description": "The server to reach through the proxy with one request. Any HTTP answer counts as reachable."
+          },
+          "method": {
+            "default": "HEAD",
+            "enum": ["GET", "HEAD"],
+            "type": "string",
+            "description": "The request method."
+          }
+        },
+        "required": ["proxy"]
+      },
+      "ProxyExitIpRequest": {
+        "type": "object",
+        "properties": {
+          "proxy": {
+            "description": "The proxy to check.",
+            "allOf": [{ "$ref": "#/components/schemas/ProxyConfig" }]
+          },
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "description": "How long to wait, in milliseconds."
+          },
+          "url": {
+            "type": "string",
+            "default": "https://ifconfig.me/ip",
+            "description": "Where to read the exit IP from, through the proxy. The answer can be the plain IP, an \"ip={ip}\" line or JSON with \"ip\"."
+          }
+        },
+        "required": ["proxy"]
+      },
+      "ProxyWebSocketRequest": {
+        "type": "object",
+        "properties": {
+          "proxy": {
+            "description": "The proxy to check.",
+            "allOf": [{ "$ref": "#/components/schemas/ProxyConfig" }]
+          },
+          "timeout": {
+            "type": "number",
+            "default": 10000,
+            "description": "How long to wait, in milliseconds."
+          },
+          "url": {
+            "type": "string",
+            "default": "wss://echo.websocket.org",
+            "description": "The WebSocket server to hold a connection to, through the proxy."
+          },
+          "duration": {
+            "type": "number",
+            "default": 40000,
+            "minimum": 1000,
+            "maximum": 600000,
+            "description": "How long to keep the connection open, in milliseconds."
+          },
+          "pingInterval": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 600000,
+            "description": "Send a message every N milliseconds while connected, like the WhatsApp keepalive. 0 = keep it idle.",
+            "example": 30000
+          }
+        },
+        "required": ["proxy"]
+      },
       "MyProfile": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "example": "11111111111@c.us" },
+          "id": { "type": "string", "example": "111111111111111@lid" },
           "picture": {
             "type": "string",
             "nullable": true,
@@ -6730,7 +7435,7 @@
       "MessageTextRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "id": {
             "type": "string",
             "description": "Pre-generated message id",
@@ -6745,7 +7450,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "text": { "type": "string", "default": "Hi there!" },
@@ -6766,7 +7471,7 @@
           "Key": {
             "type": "string",
             "description": "The key of the object in the S3 bucket",
-            "example": "default/false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA.oga"
+            "example": "default/false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA.oga"
           }
         },
         "required": ["Bucket", "Key"]
@@ -6777,7 +7482,7 @@
           "url": {
             "type": "string",
             "description": "The URL for the media in the message if any",
-            "example": "http://localhost:3000/api/files/false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA.oga"
+            "example": "http://localhost:3000/api/files/false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA.oga"
           },
           "mimetype": {
             "type": "string",
@@ -6822,7 +7527,7 @@
             "description": "Message ID",
             "example": "AAAAAAAAAAAAAAAAAAAA"
           },
-          "participant": { "type": "string", "example": "11111111111@c.us" },
+          "participant": { "type": "string", "example": "111111111111111@lid" },
           "body": { "type": "string", "example": "Hello!" },
           "hasMedia": {
             "type": "boolean",
@@ -6842,7 +7547,7 @@
           "id": {
             "type": "string",
             "description": "Message ID",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "timestamp": {
             "type": "number",
@@ -6852,7 +7557,7 @@
           "from": {
             "type": "string",
             "description": "ID for the Chat that this message was sent to, except if the message was sent by the current user ",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "fromMe": {
             "type": "boolean",
@@ -6867,7 +7572,7 @@
           "to": {
             "type": "string",
             "description": "\n* ID for who this message is for.\n* If the message is sent by the current user, it will be the Chat to which the message is being sent.\n* If the message is sent by another user, it will be the ID for the current user.\n",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "participant": {
             "type": "string",
@@ -6886,7 +7591,7 @@
             "type": "string",
             "description": "Use `media.url` instead! The URL for the media in the message if any",
             "deprecated": true,
-            "example": "http://localhost:3000/api/files/false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA.oga"
+            "example": "http://localhost:3000/api/files/false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA.oga"
           },
           "ack": {
             "enum": [-1, 0, 1, 2, 3, 4],
@@ -6906,6 +7611,11 @@
             "description": "List of vCards contained in the message.",
             "type": "array",
             "items": { "type": "string" }
+          },
+          "isGroupStatus": {
+            "type": "boolean",
+            "description": "Status posted to a group (Group Status), not a regular group message",
+            "example": false
           },
           "_data": {
             "type": "object",
@@ -6931,7 +7641,7 @@
       "MessageImageRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "file": {
             "oneOf": [
               { "$ref": "#/components/schemas/RemoteFile" },
@@ -6946,7 +7656,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "caption": { "type": "string" },
@@ -6957,7 +7667,7 @@
       "MessageFileRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "file": {
             "oneOf": [
               { "$ref": "#/components/schemas/RemoteFile" },
@@ -6972,7 +7682,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "caption": { "type": "string" },
@@ -7019,7 +7729,7 @@
       "MessageVoiceRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "file": {
             "oneOf": [
               { "$ref": "#/components/schemas/VoiceRemoteFile" },
@@ -7028,7 +7738,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "convert": {
@@ -7084,7 +7794,7 @@
       "MessageVideoRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "file": {
             "oneOf": [
               { "$ref": "#/components/schemas/VideoRemoteFile" },
@@ -7099,7 +7809,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "asNote": {
@@ -7120,7 +7830,7 @@
       "MessageStickerRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "file": {
             "oneOf": [
               { "$ref": "#/components/schemas/RemoteFile" },
@@ -7129,7 +7839,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "session": { "type": "string", "default": "default" }
@@ -7169,7 +7879,7 @@
       "MessageLinkCustomPreviewRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "text": {
             "type": "string",
             "default": "Check this out! https://github.com/",
@@ -7177,7 +7887,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "linkPreviewHighQuality": { "type": "boolean", "default": true },
@@ -7201,7 +7911,7 @@
       "SendButtonsRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "header": { "type": "string", "example": "How are you?" },
           "headerImage": {
             "oneOf": [
@@ -7278,7 +7988,7 @@
       "SendListRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "message": {
             "example": {
               "title": "Simple Menu",
@@ -7300,7 +8010,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "session": { "type": "string", "default": "default" }
@@ -7310,7 +8020,7 @@
       "MessageForwardRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "id": {
             "type": "string",
             "description": "Pre-generated message id",
@@ -7319,7 +8029,7 @@
           },
           "messageId": {
             "type": "string",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "session": { "type": "string", "default": "default" }
         },
@@ -7328,18 +8038,25 @@
       "SendSeenRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "messageId": { "type": "string", "example": null, "deprecated": true },
           "messageIds": {
-            "example": ["false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"],
+            "example": ["false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"],
             "type": "array",
             "items": { "type": "string" }
           },
           "participant": {
             "type": "string",
-            "example": "11111111111@c.us",
+            "example": "111111111111111@lid",
             "default": null,
             "description": "NOWEB engine only - the ID of the user that sent the message (undefined for individual chats)"
+          },
+          "type": {
+            "enum": ["read", "played"],
+            "type": "string",
+            "example": "read",
+            "default": "read",
+            "description": "Receipt type. 'played' marks voice notes, video notes and view once media as played, requires messageIds"
           },
           "session": { "type": "string", "default": "default" }
         },
@@ -7348,7 +8065,7 @@
       "ChatRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "session": { "type": "string", "default": "default" }
         },
         "required": ["chatId", "session"]
@@ -7358,7 +8075,7 @@
         "properties": {
           "messageId": {
             "type": "string",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "reaction": {
             "type": "string",
@@ -7374,9 +8091,9 @@
         "properties": {
           "messageId": {
             "type": "string",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "star": { "type": "boolean" },
           "session": { "type": "string", "default": "default" }
         },
@@ -7398,7 +8115,7 @@
       "MessagePollRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "id": {
             "type": "string",
             "description": "Pre-generated message id",
@@ -7407,7 +8124,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "poll": { "$ref": "#/components/schemas/MessagePoll" },
@@ -7418,11 +8135,11 @@
       "MessagePollVoteRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "pollMessageId": {
             "type": "string",
             "description": "The ID of the poll message. Format: {fromMe}_{chatID}_{messageId}[_{participant}] or just ID for GOWS",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "pollServerId": {
             "type": "number",
@@ -7446,7 +8163,7 @@
       "MessageLocationRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "id": {
             "type": "string",
             "description": "Pre-generated message id",
@@ -7458,7 +8175,7 @@
           "title": { "type": "string", "example": "Our office" },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "session": { "type": "string", "default": "default" }
@@ -7506,7 +8223,7 @@
       "MessageContactVcardRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "id": {
             "type": "string",
             "description": "Pre-generated message id",
@@ -7524,7 +8241,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "session": { "type": "string", "default": "default" }
@@ -7534,10 +8251,10 @@
       "MessageButtonReply": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "replyTo": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "selectedDisplayText": { "type": "string" },
@@ -7565,7 +8282,7 @@
       "MessageReplyRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "id": {
             "type": "string",
             "description": "Pre-generated message id",
@@ -7580,7 +8297,7 @@
           },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "text": { "type": "string", "default": "Hi there!" },
@@ -7593,7 +8310,7 @@
       "MessageLinkPreviewRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "id": {
             "type": "string",
             "description": "Pre-generated message id",
@@ -7646,7 +8363,7 @@
         "properties": {
           "ids": {
             "description": "Filter by chat ids",
-            "example": ["111111111@c.us"],
+            "example": ["111111111111111@lid"],
             "type": "array",
             "items": { "type": "string" }
           }
@@ -7704,7 +8421,7 @@
       "RejectCallRequest": {
         "type": "object",
         "properties": {
-          "from": { "type": "string", "example": "11111111111@c.us" },
+          "from": { "type": "string", "example": "111111111111111@lid" },
           "id": {
             "type": "string",
             "description": "Call ID",
@@ -7873,6 +8590,12 @@
             "type": "array",
             "items": { "type": "string" }
           },
+          "canBeReshared": {
+            "type": "boolean",
+            "default": true,
+            "description": "Allow contacts to reshare the status",
+            "example": true
+          },
           "text": { "type": "string", "default": "Have a look! https://github.com/" },
           "backgroundColor": { "type": "string", "default": "#38b42f" },
           "font": { "type": "number", "default": 0 },
@@ -7901,6 +8624,12 @@
               { "$ref": "#/components/schemas/RemoteFile" },
               { "$ref": "#/components/schemas/BinaryFile" }
             ]
+          },
+          "canBeReshared": {
+            "type": "boolean",
+            "default": true,
+            "description": "Allow contacts to reshare the status",
+            "example": true
           },
           "caption": { "type": "string" }
         },
@@ -7932,6 +8661,12 @@
             "description": "Convert the input file to the required format using ffmpeg before sending",
             "example": true
           },
+          "canBeReshared": {
+            "type": "boolean",
+            "default": true,
+            "description": "Allow contacts to reshare the status",
+            "example": true
+          },
           "backgroundColor": { "type": "string", "default": "#38b42f" }
         },
         "required": ["file", "convert", "backgroundColor"]
@@ -7960,6 +8695,12 @@
           "convert": {
             "type": "boolean",
             "description": "Convert the input file to the required format using ffmpeg before sending",
+            "example": true
+          },
+          "canBeReshared": {
+            "type": "boolean",
+            "default": true,
+            "description": "Allow contacts to reshare the status",
             "example": true
           },
           "caption": { "type": "string" }
@@ -8032,7 +8773,7 @@
       "ContactRequest": {
         "type": "object",
         "properties": {
-          "contactId": { "type": "string", "example": "11111111111@c.us" },
+          "contactId": { "type": "string", "example": "111111111111111@lid" },
           "session": { "type": "string", "default": "default" }
         },
         "required": ["contactId", "session"]
@@ -8145,7 +8886,7 @@
           "requesterId": {
             "type": "string",
             "description": "ID of the user requesting to join the group",
-            "example": "123456789@c.us"
+            "example": "123456789@lid"
           },
           "requesterPn": {
             "type": "string",
@@ -8157,7 +8898,7 @@
             "type": "string",
             "nullable": true,
             "description": "ID of the user who created the request",
-            "example": "123456789@c.us"
+            "example": "123456789@lid"
           },
           "parentGroupId": {
             "type": "string",
@@ -8196,7 +8937,7 @@
             "type": "string",
             "nullable": true,
             "description": "ID of the participant the action was applied to",
-            "example": "123456789@c.us"
+            "example": "123456789@lid"
           },
           "success": { "type": "boolean", "example": true },
           "error": { "type": "number", "example": 404 }
@@ -8261,7 +9002,7 @@
           "chatId": {
             "type": "string",
             "description": "Chat ID - either group id or contact id. Required for chat-related presence statuses; omit for ONLINE/OFFLINE.",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "presence": {
             "type": "string",
@@ -8276,7 +9017,7 @@
           "participant": {
             "type": "string",
             "description": "Chat ID - participant or contact id",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "lastSeen": { "type": "number", "example": 1686568773 },
           "lastKnownPresence": {
@@ -8292,7 +9033,7 @@
           "id": {
             "type": "string",
             "description": "Chat ID - either group id or contact id",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "presences": {
             "type": "array",
@@ -8350,10 +9091,10 @@
       "EventMessageRequest": {
         "type": "object",
         "properties": {
-          "chatId": { "type": "string", "example": "11111111111@c.us" },
+          "chatId": { "type": "string", "example": "111111111111111@lid" },
           "reply_to": {
             "type": "string",
-            "description": "The ID of the message to reply to - false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA",
+            "description": "The ID of the message to reply to - false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA",
             "example": null
           },
           "event": { "$ref": "#/components/schemas/EventMessage" }
@@ -8645,7 +9386,7 @@
           "messageId": {
             "type": "string",
             "description": "Message ID for the message to react to",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           }
         },
         "required": ["text", "messageId"]
@@ -8656,7 +9397,7 @@
           "id": {
             "type": "string",
             "description": "Message ID",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "timestamp": {
             "type": "number",
@@ -8666,7 +9407,7 @@
           "from": {
             "type": "string",
             "description": "ID for the Chat that this message was sent to, except if the message was sent by the current user ",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "fromMe": {
             "type": "boolean",
@@ -8681,7 +9422,7 @@
           "to": {
             "type": "string",
             "description": "\n* ID for who this message is for.\n* If the message is sent by the current user, it will be the Chat to which the message is being sent.\n* If the message is sent by another user, it will be the ID for the current user.\n",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "participant": {
             "type": "string",
@@ -8690,6 +9431,10 @@
           "reaction": {
             "description": "Reaction to the message. Either the reaction (emoji) or empty string to remove the reaction",
             "allOf": [{ "$ref": "#/components/schemas/WAReaction" }]
+          },
+          "_data": {
+            "type": "object",
+            "description": "Reaction message in a raw format that we get from WhatsApp. May be changed anytime, use it with caution! It depends a lot on the underlying backend."
           }
         },
         "required": ["id", "timestamp", "from", "fromMe", "source", "to", "participant", "reaction"]
@@ -8838,11 +9583,11 @@
           "id": {
             "type": "string",
             "description": "Message ID",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
-          "from": { "type": "string", "example": "11111111111@c.us" },
-          "to": { "type": "string", "example": "11111111111@c.us" },
-          "participant": { "type": "string", "example": "11111111111@c.us" },
+          "from": { "type": "string", "example": "111111111111111@lid" },
+          "to": { "type": "string", "example": "111111111111111@lid" },
+          "participant": { "type": "string", "example": "111111111111111@lid" },
           "fromMe": { "type": "boolean" },
           "ack": { "type": "number", "enum": [-1, 0, 1, 2, 3, 4] },
           "ackName": { "type": "string" },
@@ -9076,7 +9821,7 @@
           "id": {
             "type": "string",
             "description": "Message ID",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "timestamp": {
             "type": "number",
@@ -9086,7 +9831,7 @@
           "from": {
             "type": "string",
             "description": "ID for the Chat that this message was sent to, except if the message was sent by the current user ",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "fromMe": {
             "type": "boolean",
@@ -9101,7 +9846,7 @@
           "to": {
             "type": "string",
             "description": "\n* ID for who this message is for.\n* If the message is sent by the current user, it will be the Chat to which the message is being sent.\n* If the message is sent by another user, it will be the ID for the current user.\n",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "participant": {
             "type": "string",
@@ -9120,7 +9865,7 @@
             "type": "string",
             "description": "Use `media.url` instead! The URL for the media in the message if any",
             "deprecated": true,
-            "example": "http://localhost:3000/api/files/false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA.oga"
+            "example": "http://localhost:3000/api/files/false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA.oga"
           },
           "ack": {
             "enum": [-1, 0, 1, 2, 3, 4],
@@ -9140,6 +9885,11 @@
             "description": "List of vCards contained in the message.",
             "type": "array",
             "items": { "type": "string" }
+          },
+          "isGroupStatus": {
+            "type": "boolean",
+            "description": "Status posted to a group (Group Status), not a regular group message",
+            "example": false
           },
           "_data": {
             "type": "object",
@@ -9874,7 +10624,7 @@
           "id": {
             "type": "string",
             "description": "Message ID",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "selectedOptions": {
             "description": "Option that user has selected",
@@ -9896,7 +10646,7 @@
           "id": {
             "type": "string",
             "description": "Message ID",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "to": { "type": "string" },
           "from": { "type": "string" },
@@ -10055,7 +10805,7 @@
       "ChatArchiveEvent": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "example": "11111111111@c.us" },
+          "id": { "type": "string", "example": "111111111111111@lid" },
           "archived": { "type": "boolean" },
           "timestamp": { "type": "number" }
         },
@@ -10138,7 +10888,7 @@
             "description": "Call ID",
             "example": "ABCDEFGABCDEFGABCDEFGABCDEFG"
           },
-          "from": { "type": "string", "example": "11111111111@c.us" },
+          "from": { "type": "string", "example": "111111111111111@lid" },
           "timestamp": { "type": "number" },
           "isVideo": { "type": "boolean" },
           "isGroup": { "type": "boolean" },
@@ -10495,7 +11245,11 @@
         "type": "object",
         "properties": {
           "labelId": { "type": "string", "example": "1", "description": "Label ID" },
-          "chatId": { "type": "string", "description": "Chat ID", "example": "11111111111@c.us" },
+          "chatId": {
+            "type": "string",
+            "description": "Chat ID",
+            "example": "111111111111111@lid"
+          },
           "label": { "nullable": true, "allOf": [{ "$ref": "#/components/schemas/Label" }] }
         },
         "required": ["labelId", "chatId", "label"]
@@ -10653,7 +11407,7 @@
           "id": {
             "type": "string",
             "description": "Message ID",
-            "example": "false_11111111111@c.us_AAAAAAAAAAAAAAAAAAAA"
+            "example": "false_111111111111111@lid_AAAAAAAAAAAAAAAAAAAA"
           },
           "timestamp": {
             "type": "number",
@@ -10663,7 +11417,7 @@
           "from": {
             "type": "string",
             "description": "ID for the Chat that this message was sent to, except if the message was sent by the current user ",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "fromMe": {
             "type": "boolean",
@@ -10678,7 +11432,7 @@
           "to": {
             "type": "string",
             "description": "\n* ID for who this message is for.\n* If the message is sent by the current user, it will be the Chat to which the message is being sent.\n* If the message is sent by another user, it will be the ID for the current user.\n",
-            "example": "11111111111@c.us"
+            "example": "111111111111111@lid"
           },
           "participant": {
             "type": "string",

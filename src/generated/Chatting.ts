@@ -63,6 +63,21 @@ import {
   SessionStartDeprecatedRequest,
   SessionStopDeprecatedRequest,
   SessionLogoutDeprecatedRequest,
+  ProxyInfo,
+  SessionProxyConnectRequest,
+  ProxyProbeError,
+  ProxyConnectResult,
+  SessionProxyHttpRequest,
+  ProxyHttpResult,
+  SessionProxyExitIpRequest,
+  ProxyExitIpResult,
+  SessionProxyWebSocketRequest,
+  ProxyWebSocketResult,
+  ProxyRequest,
+  ProxyConnectRequest,
+  ProxyHttpRequest,
+  ProxyExitIpRequest,
+  ProxyWebSocketRequest,
   MyProfile,
   ProfileNameRequest,
   Result,
@@ -661,7 +676,7 @@ export class Chatting<SecurityDataType = unknown> extends HttpClient<SecurityDat
        * @example true
        */
       merge?: boolean
-      /** @example "11111111111@c.us" */
+      /** @example "111111111111111@lid" */
       chatId: string
       /** @default "default" */
       session: string

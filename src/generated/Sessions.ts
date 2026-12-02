@@ -63,6 +63,21 @@ import {
   SessionStartDeprecatedRequest,
   SessionStopDeprecatedRequest,
   SessionLogoutDeprecatedRequest,
+  ProxyInfo,
+  SessionProxyConnectRequest,
+  ProxyProbeError,
+  ProxyConnectResult,
+  SessionProxyHttpRequest,
+  ProxyHttpResult,
+  SessionProxyExitIpRequest,
+  ProxyExitIpResult,
+  SessionProxyWebSocketRequest,
+  ProxyWebSocketResult,
+  ProxyRequest,
+  ProxyConnectRequest,
+  ProxyHttpRequest,
+  ProxyExitIpRequest,
+  ProxyWebSocketRequest,
   MyProfile,
   ProfileNameRequest,
   Result,
@@ -536,6 +551,115 @@ export class Sessions<SecurityDataType = unknown> extends HttpClient<SecurityDat
       body: data,
       secure: true,
       type: ContentType.Json,
+      ...params,
+    })
+  /**
+   * @description Shows the proxy URL the session uses, without credentials.
+   *
+   * @tags 🖥️ Sessions
+   * @name SessionsProxyControllerInfo
+   * @summary Get the session proxy
+   * @request POST:/api/sessions/{session}/proxy/info
+   * @secure
+   */
+  sessionsProxyControllerInfo = (session: any, params: RequestParams = {}) =>
+    this.request<ProxyInfo, any>({
+      path: `/api/sessions/${session}/proxy/info`,
+      method: 'POST',
+      secure: true,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Connects to the proxy server to confirm it is reachable.
+   *
+   * @tags 🖥️ Sessions
+   * @name SessionsProxyControllerConnect
+   * @summary Check the proxy is reachable
+   * @request POST:/api/sessions/{session}/proxy/probe/connect
+   * @secure
+   */
+  sessionsProxyControllerConnect = (
+    session: any,
+    data: SessionProxyConnectRequest,
+    params: RequestParams = {},
+  ) =>
+    this.request<ProxyConnectResult, any>({
+      path: `/api/sessions/${session}/proxy/probe/connect`,
+      method: 'POST',
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Sends a request to a website through the proxy. Confirms the proxy accepts the credentials and reaches the internet.
+   *
+   * @tags 🖥️ Sessions
+   * @name SessionsProxyControllerHttp
+   * @summary Check a website is reachable through the proxy
+   * @request POST:/api/sessions/{session}/proxy/probe/http
+   * @secure
+   */
+  sessionsProxyControllerHttp = (
+    session: any,
+    data: SessionProxyHttpRequest,
+    params: RequestParams = {},
+  ) =>
+    this.request<ProxyHttpResult, any>({
+      path: `/api/sessions/${session}/proxy/probe/http`,
+      method: 'POST',
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Reads the IP address the internet sees behind the proxy.
+   *
+   * @tags 🖥️ Sessions
+   * @name SessionsProxyControllerExitIp
+   * @summary Check the exit IP of the proxy
+   * @request POST:/api/sessions/{session}/proxy/probe/exit-ip
+   * @secure
+   */
+  sessionsProxyControllerExitIp = (
+    session: any,
+    data: SessionProxyExitIpRequest,
+    params: RequestParams = {},
+  ) =>
+    this.request<ProxyExitIpResult, any>({
+      path: `/api/sessions/${session}/proxy/probe/exit-ip`,
+      method: 'POST',
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Holds a WebSocket connection through the proxy for the duration, idle or with periodic messages. Catches proxies that drop long-lived connections.
+   *
+   * @tags 🖥️ Sessions
+   * @name SessionsProxyControllerWebsocket
+   * @summary Check the proxy keeps a WebSocket connection open
+   * @request POST:/api/sessions/{session}/proxy/probe/websocket
+   * @secure
+   */
+  sessionsProxyControllerWebsocket = (
+    session: any,
+    data: SessionProxyWebSocketRequest,
+    params: RequestParams = {},
+  ) =>
+    this.request<ProxyWebSocketResult, any>({
+      path: `/api/sessions/${session}/proxy/probe/websocket`,
+      method: 'POST',
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: 'json',
       ...params,
     })
 }
