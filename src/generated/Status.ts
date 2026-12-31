@@ -13,6 +13,8 @@
 import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 import { HttpClient, RequestParams, ContentType, HttpResponse } from './http-client'
 import {
+  WAHAPresenceStatus,
+  WebhookEvent,
   Base64File,
   QRCodeValue,
   RequestCodeRequest,
@@ -55,6 +57,8 @@ import {
   WebhookConfig,
   SessionConfig,
   SessionInfo,
+  SessionEngineInfo,
+  SessionDetailedInfo,
   SessionCreateRequest,
   SessionDTO,
   SessionUpdateRequest,
@@ -110,6 +114,9 @@ import {
   Section,
   SendListMessage,
   SendListRequest,
+  PixKeyRequest,
+  PixChargeItem,
+  PixChargeRequest,
   MessageForwardRequest,
   SendSeenRequest,
   ChatRequest,
@@ -147,6 +154,7 @@ import {
   ChannelView,
   ChannelCountry,
   ChannelCategory,
+  StatusPrivacy,
   TextStatus,
   ImageStatus,
   VoiceStatus,
@@ -249,6 +257,23 @@ import {
 } from './data-contracts'
 
 export class Status<SecurityDataType = unknown> extends HttpClient<SecurityDataType> {
+  /**
+   * No description
+   *
+   * @tags 🟢 Status
+   * @name StatusControllerGetStatusPrivacy
+   * @summary Get status privacy
+   * @request GET:/api/{session}/status/privacy
+   * @secure
+   */
+  statusControllerGetStatusPrivacy = (session: any, params: RequestParams = {}) =>
+    this.request<StatusPrivacy, any>({
+      path: `/api/${session}/status/privacy`,
+      method: 'GET',
+      secure: true,
+      format: 'json',
+      ...params,
+    })
   /**
    * No description
    *

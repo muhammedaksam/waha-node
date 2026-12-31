@@ -13,6 +13,8 @@
 import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 import { HttpClient, RequestParams, ContentType, HttpResponse } from './http-client'
 import {
+  WAHAPresenceStatus,
+  WebhookEvent,
   Base64File,
   QRCodeValue,
   RequestCodeRequest,
@@ -55,6 +57,8 @@ import {
   WebhookConfig,
   SessionConfig,
   SessionInfo,
+  SessionEngineInfo,
+  SessionDetailedInfo,
   SessionCreateRequest,
   SessionDTO,
   SessionUpdateRequest,
@@ -110,6 +114,9 @@ import {
   Section,
   SendListMessage,
   SendListRequest,
+  PixKeyRequest,
+  PixChargeItem,
+  PixChargeRequest,
   MessageForwardRequest,
   SendSeenRequest,
   ChatRequest,
@@ -147,6 +154,7 @@ import {
   ChannelView,
   ChannelCountry,
   ChannelCategory,
+  StatusPrivacy,
   TextStatus,
   ImageStatus,
   VoiceStatus,
@@ -271,6 +279,11 @@ export class Chats<SecurityDataType = unknown> extends HttpClient<SecurityDataTy
        * @example true
        */
       merge?: boolean
+      /**
+       * Which id to return for merged direct chats - phone number (@c.us) or LID (@lid). Keeps the original id if the mapping is unknown. GOWS and NOWEB only, requires merge=true
+       * @default "pn"
+       */
+      addressing?: 'pn' | 'lid'
       /** @default 20 */
       limit?: number
       offset?: number
@@ -302,6 +315,11 @@ export class Chats<SecurityDataType = unknown> extends HttpClient<SecurityDataTy
        * @example true
        */
       merge?: boolean
+      /**
+       * Which id to return for merged direct chats - phone number (@c.us) or LID (@lid). Keeps the original id if the mapping is unknown. GOWS and NOWEB only, requires merge=true
+       * @default "pn"
+       */
+      addressing?: 'pn' | 'lid'
       /** @default 20 */
       limit?: number
       offset?: number

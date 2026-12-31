@@ -13,6 +13,8 @@
 import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 import { HttpClient, RequestParams, ContentType, HttpResponse } from './http-client'
 import {
+  WAHAPresenceStatus,
+  WebhookEvent,
   Base64File,
   QRCodeValue,
   RequestCodeRequest,
@@ -55,6 +57,8 @@ import {
   WebhookConfig,
   SessionConfig,
   SessionInfo,
+  SessionEngineInfo,
+  SessionDetailedInfo,
   SessionCreateRequest,
   SessionDTO,
   SessionUpdateRequest,
@@ -110,6 +114,9 @@ import {
   Section,
   SendListMessage,
   SendListRequest,
+  PixKeyRequest,
+  PixChargeItem,
+  PixChargeRequest,
   MessageForwardRequest,
   SendSeenRequest,
   ChatRequest,
@@ -147,6 +154,7 @@ import {
   ChannelView,
   ChannelCountry,
   ChannelCategory,
+  StatusPrivacy,
   TextStatus,
   ImageStatus,
   VoiceStatus,
@@ -441,6 +449,44 @@ export class Chatting<SecurityDataType = unknown> extends HttpClient<SecurityDat
   chattingControllerSendList = (data: SendListRequest, params: RequestParams = {}) =>
     this.request<object, any>({
       path: `/api/sendList`,
+      method: 'POST',
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Send a PIX key card with a native "Copy PIX key" button (Brazil payments)
+   *
+   * @tags 📤 Chatting
+   * @name ChattingControllerSendPixKey
+   * @summary Send a PIX key (interactive)
+   * @request POST:/api/send/pix/key
+   * @secure
+   */
+  chattingControllerSendPixKey = (data: PixKeyRequest, params: RequestParams = {}) =>
+    this.request<object, any>({
+      path: `/api/send/pix/key`,
+      method: 'POST',
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * @description Send a PIX charge card with the amount, items and a native "Copy PIX code" button (Brazil payments)
+   *
+   * @tags 📤 Chatting
+   * @name ChattingControllerSendPixCharge
+   * @summary Send a PIX charge (interactive)
+   * @request POST:/api/send/pix/charge
+   * @secure
+   */
+  chattingControllerSendPixCharge = (data: PixChargeRequest, params: RequestParams = {}) =>
+    this.request<object, any>({
+      path: `/api/send/pix/charge`,
       method: 'POST',
       body: data,
       secure: true,
